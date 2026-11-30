@@ -1,38 +1,43 @@
-# 🖼️ B64V – Base64 Visualizer
+# B64V — Base64 Visualizer
 
-**B64V** (Base64 Visualizer) is a lightweight and cross-platform desktop app to **decode, preview, and manipulate multiple Base64 images in real-time**.
+B64V is a lightweight desktop app for decoding, previewing, and composing Base64-encoded images. Built with Python and Flet, it supports multiple images, adjustable zoom, and a floating always-on-top preview.
 
-Built with [Flet](https://flet.dev) and Python, the app features an intuitive and dynamic interface for displaying Base64-encoded images — including zoom controls, image composition, and an always-on-top overlay similar to YouTube’s PiP (Picture-in-Picture) mode.
+## Tech Stack
 
----
+<p align="left">
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/Flet-Desktop_UI-7C3AED?style=for-the-badge" alt="Flet desktop UI" />
+  <img src="https://img.shields.io/badge/Pillow-Image_Processing-306998?style=for-the-badge" alt="Pillow image processing" />
+  <img src="https://img.shields.io/badge/Tkinter-Picture--in--Picture-2C3E50?style=for-the-badge" alt="Tkinter picture-in-picture overlay" />
+</p>
 
-## 🚀 Features
+![B64V demo](src/assets/demo.gif)
 
-- 🔢 **Support for multiple Base64 inputs**
-- 🖼️ **Responsive grid layout** for clear and organized image visualization
-- 🧭 **Zoom In / Zoom Out** to fine-tune image display
-- 📋 **Copy to clipboard**: Compose all images into one and copy (Windows only)
-- 📌 **PiP Mode**: Floating overlay for always-on-top image preview
-- ➕ **Add/Remove Base64 fields** dynamically
+## Features
 
----
+- Preview multiple Base64 images in a responsive grid
+- Add or remove image inputs as needed
+- Zoom in and out
+- Import images from files or paste an image from the clipboard
+- Compose the images and copy the result to the clipboard
+- Open an always-on-top picture-in-picture window
 
-## 🛠️ How to Use
+## Run from source
 
-### 🟢 Option 1: Use the Executable
+Requirements: Python, Flet, Pillow, and pyperclipimg.
 
-- Download the `.zip` file from the [Releases](#) section.
-- Extract the contents.
-- Run the executable `Base64Visualizer.exe` to launch the app instantly.
+```bash
+python -m pip install flet pillow pyperclipimg
+cd src
+python main.py
+```
 
-### 🧪 Option 2: Build via Flet
+## Build an executable
 
-If you have Python and Flet installed:
+From the `src` directory, run:
 
 ```bash
 flet pack main.py --icon assets/icon.ico --name "Base64Visualizer"
 ```
 
-## app-demo
-
-![App Demo](src/assets/demo.gif)
+Clipboard image support on Linux requires `xclip` to be installed. Clipboard support on macOS uses `osascript`.
